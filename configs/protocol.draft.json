@@ -1,0 +1,239 @@
+{
+  "status": "DRAFT_NOT_LOCKED",
+  "version": 2,
+  "upstream": {
+    "repository": "https://github.com/Jamson-Zhong/Graph2Edits",
+    "commit": "b12e97391c378e46e79e617d80017e95b21bba65",
+    "local_path": null,
+    "environment_id": null,
+    "reference_checkpoint_sha256": null
+  },
+  "inputs": {
+    "paper_sha256": "a68f7615439f761c385ffd52f58b09360ab962ca8efb548358d9dd032bec850c",
+    "survey_sha256": "8c068370a1cdd8eace66bccd2a9d86becfc01ce845450b0bc35da0dd222a7d56",
+    "dataset": "uspto_50k",
+    "reaction_class_known": false,
+    "eligible_manifest_sha256": null,
+    "split_manifest_sha256": null,
+    "vocab_sha256": null,
+    "prior_test_exposure": "unknown_assume_possible"
+  },
+  "evaluation": {
+    "unit": "reaction",
+    "cluster": "canonical unmapped isomeric product SMILES",
+    "primary": "Top-1 exact set hit, candidate minus B0, pp",
+    "secondary": [
+      3,
+      5,
+      10
+    ],
+    "components": "set",
+    "deduplicate_beam_before_k": false,
+    "max_steps": 9,
+    "step_beam": 10,
+    "beam": 10,
+    "missing_prediction": "miss",
+    "unrun_prediction": "block",
+    "selection": "max greedy full edit + site sequence validation accuracy, later epoch on ties",
+    "teacher_forced_site": "max over bond labels before transition checks, fractional ties for top-1",
+    "bootstrap": {
+      "type": "paired cluster percentile",
+      "replicates": 10000,
+      "rng_seed": 0,
+      "level": 0.95,
+      "conditional_on_seeds": true
+    }
+  },
+  "training": {
+    "objective": "released padded-step loss",
+    "depth": 10,
+    "use_attn": false,
+    "atom_message": false,
+    "pilot_seeds": [
+      0,
+      1
+    ],
+    "pilot_epoch_cap": 30,
+    "confirm_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "confirm_epochs": 150,
+    "main_candidate": null,
+    "mechanism_control": "M",
+    "primary_stratum": null
+  },
+  "proposed_gates": {
+    "practical_delta_pp": 1,
+    "max_median_latency_ratio": 1.5,
+    "min_group_reactions": 100,
+    "min_group_baseline_misses": 30,
+    "pilot_primary": "reaction-macro same-label site NLL on the frozen group",
+    "pilot_required": "both seeds J better than M on pilot primary and mean full valid Top-1(J) >= B0",
+    "unknowns": "show lower and upper scenario coverage",
+    "pilot_status": "not_run"
+  },
+  "freeze_required": {
+    "code_hash": null,
+    "config_hash_manifest": null,
+    "test_access_log": null,
+    "budget_authorization": null,
+    "exclusion_rules": null,
+    "artifact_manifest": null,
+    "decision": null,
+    "prior_test_use_review": null
+  },
+  "main_backbone": "Graph2Edits",
+  "main_settings_scope": [
+    "upstream",
+    "inputs",
+    "evaluation",
+    "training",
+    "proposed_gates",
+    "freeze_required"
+  ],
+  "workflow": {
+    "order": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "K0",
+      "K1",
+      "P6",
+      "P7"
+    ],
+    "single_stage_per_request": true,
+    "hold": "resolve within current stage",
+    "on_P3_or_P4_STOP": "P7",
+    "graph2edits_train_lock": "records/P5/train.lock.json",
+    "graph2edits_eval_lock": "records/P5/eval.lock.json",
+    "kgcl_entry": "completed Graph2Edits P5 with both locks verified, no test access",
+    "kgcl_train_lock": "records/K1/train.lock.json",
+    "kgcl_eval_lock": "records/K1/eval.lock.json",
+    "test_scope_lock": "records/P6/scope.lock.json",
+    "test_open_stage": "P6",
+    "default_test_order": [
+      "Graph2Edits",
+      "KGCL"
+    ],
+    "kgcl_deferral": "explicit decision and scope lock before any test access only",
+    "allow_changes_between_test_runs": false,
+    "pool_backbone_results": false,
+    "hits_by_backbone": {
+      "Graph2Edits": "records/P6/Graph2Edits/hits.csv",
+      "KGCL": "records/P6/KGCL/hits.csv"
+    }
+  },
+  "execution": {
+    "policy": "SERVER.md",
+    "local_allowlist": [
+      "documentation",
+      "code_editing",
+      "static_checks",
+      "reviewed_tiny_stdlib_synthetic_tests"
+    ],
+    "all_research_compute": "authorized_server_only",
+    "server_cpu": [
+      "data_preparation",
+      "analysis",
+      "statistics",
+      "io"
+    ],
+    "models_require_server_gpu": true,
+    "parity_valid_count_per_backbone": 32,
+    "local_cpu_experiments": false,
+    "local_mps_experiments": false,
+    "allow_model_cpu_fallback": false,
+    "missing_server_status": "WAITING_FOR_SERVER",
+    "missing_server_action": "finish independent local preparation and hand off command templates only",
+    "server_alias": null,
+    "remote_project_path": null,
+    "scheduler": null,
+    "allocation": null,
+    "environment": null,
+    "authorized_scope": null,
+    "budget": null,
+    "requires_verified_authorization": true
+  },
+  "kgcl": {
+    "role": "exploratory_transfer",
+    "repository": "https://github.com/mrzhaodekui/KGCL",
+    "paper": "https://www.ijcai.org/proceedings/2025/1048.pdf",
+    "commit": null,
+    "environment_id": null,
+    "knowledge_resources_manifest_sha256": null,
+    "reference_checkpoint_sha256": null,
+    "dataset": "uspto_50k",
+    "reaction_class_known": false,
+    "split_manifest_sha256": null,
+    "eligible_manifest_sha256": null,
+    "vocab_sha256": null,
+    "verify_before_K1": [
+      "K0 source and auxiliary resource audit",
+      "KGCL original and adapter parity on 32 valid examples",
+      "KGCL valid diagnostics",
+      "server resource authorization"
+    ],
+    "models": [
+      "K-B0",
+      "K-M",
+      "K-J"
+    ],
+    "transfer": "P5 pair specification only, no trained weights",
+    "inherit_main_training_defaults": false,
+    "inherit_main_groups_or_T2": false,
+    "training": {
+      "seeds": null,
+      "epochs": null,
+      "objective": null,
+      "selection": null,
+      "decoding": null,
+      "stratum": null
+    },
+    "evaluation": {
+      "system": "Top-1 exact set hit, K-J minus K-B0, pp",
+      "mechanism": "within KGCL stratum site NLL, K-M minus K-J when defined",
+      "bootstrap": {
+        "type": "paired cluster percentile",
+        "replicates": 10000,
+        "rng_seed": 0,
+        "level": 0.95,
+        "conditional_on_seeds": true
+      },
+      "separate_eligibility_and_clusters": true
+    },
+    "freeze_required": {
+      "code_hash": null,
+      "config_hash_manifest": null,
+      "test_access_log": null,
+      "budget_authorization": null,
+      "exclusion_rules": null,
+      "artifact_manifest": null,
+      "decision": null,
+      "prior_test_use_review": null
+    }
+  },
+  "optional_negative_analysis": {
+    "guide": "NEGATIVE.md",
+    "status": "proposal_only",
+    "changes_stage_gates": false,
+    "new_test_access": false,
+    "additional_compute_authorized": false,
+    "P3": "predefine partitions and denominators before diagnostic use, train/valid only",
+    "tie_floor_reduction_nats": "ln(m/m_refined) for single indexed site, per-state ideal scores",
+    "P5": "justify and freeze the practical gain threshold, precision and scope before training",
+    "system_gain_threshold_pp_ref": "proposed_gates.practical_delta_pp",
+    "equivalence_harm_margin_pp": null,
+    "equivalence_requires_predeclared_both_margins": true,
+    "invalid_or_degenerate_interval": "insufficient_evidence",
+    "mechanism_when_primary_not_positive": "exploratory_only",
+    "kgcl": "exploratory_separate",
+    "same_parameter_bound_applies_to_retraining": false
+  }
+}

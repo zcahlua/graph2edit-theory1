@@ -1,0 +1,21 @@
+{
+  "approved": false,
+  "prior_jobs_checked": false,
+  "cost_limit_acknowledged": false,
+  "trust_pinned_checkpoint": false,
+  "network_inputs_approved": false,
+  "actions": [],
+  "host": null,
+  "project_root": null,
+  "python_prefix": null,
+  "inputs_dir": null,
+  "scheduler": "direct",
+  "allocation_id": null,
+  "cuda_visible_devices": null,
+  "cpu_threads": 1,
+  "min_available_ram_mib": 2048,
+  "min_free_disk_mib": 1024,
+  "min_free_vram_mib": 1024,
+  "wall_seconds": 1800,
+  "expires_utc": null
+}
